@@ -363,7 +363,7 @@ textarea {
 .portfolio-header button svg { width:21px; }
 .portfolio-header img { width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #4d7e29;background:#f7bf32; }
 .portfolio-title { color:#fff;padding:30px 22px 34px;background:linear-gradient(145deg,#5da000,#35652e);position:relative;overflow:hidden; }
-.portfolio-title::after { content:"KOH";position:absolute;right:-8px;bottom:-26px;font:900 86px/1 Arial;color:rgba(255,255,255,.07); }
+.portfolio-title::after { content:"RHI";position:absolute;right:-8px;bottom:-26px;font:900 86px/1 Arial;color:rgba(255,255,255,.07); }
 .portfolio-title span { display:block;color:#f4ca38;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px; }
 .portfolio-title h1 { max-width:340px;font-size:30px;line-height:1.04;letter-spacing:-.6px;position:relative;z-index:1; }
 .portfolio-title p { font:12px/1.55 Arial,sans-serif;max-width:350px;margin-top:12px;color:rgba(255,255,255,.82);position:relative;z-index:1; }

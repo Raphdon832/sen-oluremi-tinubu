@@ -17,7 +17,7 @@ export default defineConfig({
       manifest: {
         name: 'Renewed Hope — 3 Years of Progress',
         short_name: 'Renewed Hope',
-        description: 'Track President Tinubu\'s achievements across 8 key sectors in his first 3 years.',
+        description: 'Explore the service, achievements and projects of Nigeria\'s First Lady, Senator Oluremi Tinubu.',
         theme_color: '#006B3F',
         background_color: '#F8F9FA',
         display: 'standalone',

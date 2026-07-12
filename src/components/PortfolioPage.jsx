@@ -6,7 +6,7 @@ export default function PortfolioPage({ eyebrow, title, intro, children }) {
   return <main className="page-content portfolio-page">
     <header className="portfolio-header">
       <button onClick={() => navigate(-1)} aria-label="Go back"><ArrowLeft /></button>
-      <img src="/hamzat-profile.png" alt="Dr. Kadri Obafemi Hamzat" />
+      <img src="/oluremi-tinubu.jpg" alt="Senator Oluremi Tinubu" />
     </header>
     <section className="portfolio-title">
       <span>{eyebrow}</span>

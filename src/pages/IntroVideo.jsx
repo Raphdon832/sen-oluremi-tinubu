@@ -244,7 +244,7 @@ const IntroVideo = ({ onComplete }) => {
                   marginTop: 6,
                   fontFamily: "'Poppins', sans-serif",
                 }}>
-                  President Bola Ahmed Tinubu — 2023–2026
+                  Senator Oluremi Tinubu — First Lady of Nigeria
                 </p>
               </motion.div>
             )}
