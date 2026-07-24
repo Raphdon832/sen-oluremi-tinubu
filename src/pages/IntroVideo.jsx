@@ -115,9 +115,9 @@ const IntroVideo = ({ onComplete }) => {
             position: "absolute",
             top: "50%",
             left: "50%",
-            height: "100vw",
-            width: "100dvh",
-            transform: "translate(-50%, -50%) rotate(90deg)",
+            height: "100%",
+            width: "100%",
+            transform: "translate(-50%, -50%)",
             objectFit: "cover",
           }}
           poster=""
