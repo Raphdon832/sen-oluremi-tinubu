@@ -2,6 +2,7 @@ import { useRef, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, SkipForward, Volume2, VolumeX, ChevronRight } from "lucide-react";
 import TinubuInsignia, { InsigniaWatermark } from "../components/TinubuInsignia";
+import { publicAsset } from "../lib/publicAsset";
 
 const IntroVideo = ({ onComplete }) => {
   const videoRef = useRef(null);
@@ -121,7 +122,7 @@ const IntroVideo = ({ onComplete }) => {
           }}
           poster=""
         >
-          <source src="/intro.mp4" type="video/mp4" />
+          <source src={publicAsset("intro.mp4")} type="video/mp4" />
         </video>
 
         {/* Dark overlay gradient for readability */}

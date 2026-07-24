@@ -4,10 +4,10 @@ import { LayoutDashboard, Route, Star, BarChart3, UserRound } from "lucide-react
 
 const items = [
   { path: "/", icon: LayoutDashboard, label: "Dashboard" },
-  { path: "/feeds", icon: Route, label: "Projects" },
-  { path: "/messages", icon: Star, label: "Achievements" },
-  { path: "/notifications", icon: BarChart3, label: "Impact" },
-  { path: "/profile", icon: UserRound, label: "About" },
+  { path: "/projects", icon: Route, label: "Projects" },
+  { path: "/achievements", icon: Star, label: "Achievements" },
+  { path: "/impact", icon: BarChart3, label: "Impact" },
+  { path: "/about", icon: UserRound, label: "About" },
 ];
 
 export default function BottomNav() {

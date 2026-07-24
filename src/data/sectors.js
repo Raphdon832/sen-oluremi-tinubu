@@ -1,3 +1,5 @@
+import { publicAsset } from "../lib/publicAsset";
+
 /**
  * Real data on President Bola Ahmed Tinubu's administration achievements
  * May 29, 2023 — February 2026 (First 3 Years)
@@ -14,7 +16,7 @@ export const sectors = [
     color: "#2E7D32",
     bgColor: "#E8F5E9",
     tagline: "Structural Reforms for Sustainable Growth",
-    videoUrl: "/economy.mp4",
+    videoUrl: publicAsset("economy.mp4"),
     summary:
       "President Tinubu's administration launched bold economic reforms from day one. The removal of the petrol subsidy — which cost Nigeria over ₦4.4 trillion in 2022 alone — freed up fiscal space for critical investments. The naira was floated in June 2023, unifying the multiple exchange rate windows. By Q3 2025, Nigeria's GDP growth reached 3.46% year-on-year (NBS). Non-oil revenues surged, with tax-to-GDP ratio rising from 6% to about 10.8%. The federal government's revenue reached ₦21.6 trillion in 2024, a 72% increase over 2023 figures. Foreign reserves climbed to $49 billion by late 2025.",
     achievements: [
@@ -66,7 +68,7 @@ export const sectors = [
     color: "#E65100",
     bgColor: "#FFF3E0",
     tagline: "Connecting Nigeria Through Strategic Projects",
-    videoUrl: "/infrastructure.mp4",
+    videoUrl: publicAsset("infrastructure.mp4"),
     summary:
       "The Tinubu administration has pursued critical national infrastructure. The Lagos–Calabar Coastal Highway — a 700km dual carriageway — was flagged off in March 2024, with the Lagos–Epe Section 1 reaching significant progress by 2025. The Sokoto–Badagry Highway and Abuja–Kano Road rehabilitation are ongoing. The Renewed Hope Cities and Estates Programme targets 100,000 housing units across all states. Rail projects include the completed Abuja–Kaduna–Kano standard gauge feasibility refresh and ongoing Lagos–Ibadan rail extension to Ebute-Metta.",
     achievements: [
@@ -108,7 +110,7 @@ export const sectors = [
     color: "#1565C0",
     bgColor: "#E3F2FD",
     tagline: "Tackling Insecurity on All Fronts",
-    videoUrl: "/security.mp4",
+    videoUrl: publicAsset("security.mp4"),
     summary:
       "President Tinubu reorganized the security architecture upon assuming office, replacing service chiefs and appointing a new National Security Adviser. Operation FANSAN YAMMA was launched in the Northwest, and Operation HADIN KAI continued in the Northeast. The military recaptured territories from Boko Haram/ISWAP, with thousands of insurgents surrendering through the Borno Model. Bandit camps in Zamfara, Katsina, and Kaduna forests have been targeted with airstrikes. The administration has invested in drones, surveillance technology, and naval assets to tackle oil theft.",
     achievements: [
@@ -144,7 +146,7 @@ export const sectors = [
     color: "#6A1B9A",
     bgColor: "#F3E5F5",
     tagline: "Access, Equity and Quality Learning",
-    videoUrl: "/education.mp4",
+    videoUrl: publicAsset("education.mp4"),
     summary:
       "The Student Loan (Access to Higher Education) Act was signed in June 2023, establishing NELFUND — the Nigerian Education Loan Fund — which has disbursed loans to over 900,000 students across 238 institutions by 2025. The UBEC Intervention Fund was increased, and the National Home-Grown School Feeding Programme was expanded to feed over 10 million pupils in primary schools across all 36 states. The administration committed to a higher education budget allocation and teacher recruitment drives.",
     achievements: [
@@ -180,7 +182,7 @@ export const sectors = [
     color: "#C62828",
     bgColor: "#FFEBEE",
     tagline: "Expanding Access to Quality Health Services",
-    videoUrl: "/health.mp4",
+    videoUrl: publicAsset("health.mp4"),
     summary:
       "The administration has worked to expand the National Health Insurance Authority (NHIA) coverage. The Renewed Hope Healthcare Mission conducts free medical outreaches in underserved areas. Primary healthcare revitalization continues under the Basic Health Care Provision Fund (BHCPF). The Pharmaceutical Manufacturing Incentive was introduced to boost local drug production. Nigeria's routine immunization coverage improved, and the country maintained its wild polio-free status since 2020.",
     achievements: [
@@ -222,7 +224,7 @@ export const sectors = [
     color: "#33691E",
     bgColor: "#F1F8E9",
     tagline: "Boosting Food Security and Agribusiness",
-    videoUrl: "/agriculture.mp4",
+    videoUrl: publicAsset("agriculture.mp4"),
     summary:
       "President Tinubu declared a state of emergency on food security in July 2023, releasing 200,000 metric tonnes of grain from the National Strategic Reserve. The administration directed CBN to establish the Agricultural Credit Guarantee Scheme to improve lending to farmers. Duty-free import waivers on foodstuffs (rice, wheat, maize) were granted to stabilize prices. The National Agricultural Technology and Innovation Policy was introduced, and 150 fertilizer blending plants are operational across the country.",
     achievements: [
@@ -258,7 +260,7 @@ export const sectors = [
     color: "#F57F17",
     bgColor: "#FFFDE7",
     tagline: "Energy Security and Transition",
-    videoUrl: "/energy.mp4",
+    videoUrl: publicAsset("energy.mp4"),
     summary:
       "The Electricity Act 2023 was signed, enabling states to generate, transmit, and distribute electricity — ending the federal monopoly. The Dangote Refinery (650,000 bpd capacity) commenced operations in January 2024, producing petrol and diesel domestically. Oil production recovered from about 1.22 million bpd in May 2023 to approximately 1.8 million bpd by late 2025. The Presidential CNG Initiative (Pi-CNG) is converting vehicles to run on compressed natural gas, with over 100 conversion centres established. The Siemens Power Deal targets adding 11,000MW incrementally.",
     achievements: [
@@ -300,7 +302,7 @@ export const sectors = [
     color: "#00695C",
     bgColor: "#E0F2F1",
     tagline: "Driving Nigeria's Digital Future",
-    videoUrl: "/digital.mp4",
+    videoUrl: publicAsset("digital.mp4"),
     summary:
       "Nigeria's digital economy has continued expanding. Broadband penetration reached about 50% by 2025, driven by NCC policy and 4G/5G rollouts. The NIN (National Identification Number) registration has reached over 105 million enrolments. The National Digital Economy Policy & Strategy (NDEPS) 2.0 supports digital skills training, with the 3 Million Technical Talent (3MTT) programme training Nigerians in AI, software development, cybersecurity, and data science. Fintech and startup ecosystems thrived with Nigeria producing 7 unicorns as of 2025.",
     achievements: [
