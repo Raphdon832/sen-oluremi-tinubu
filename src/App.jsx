@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { AuthProvider } from "./contexts/AuthContext";
 import IntroVideo from "./pages/IntroVideo";
@@ -11,16 +10,18 @@ import Profile from "./pages/Profile";
 import Notifications from "./pages/Notifications";
 import BottomNav from "./components/BottomNav";
 
-function App() {
-  const [introComplete, setIntroComplete] = useState(false);
+function IntroPage() {
+  const navigate = useNavigate();
 
-  if (!introComplete) {
-    return (
-      <div className="app-container">
-        <IntroVideo onComplete={() => setIntroComplete(true)} />
-      </div>
-    );
-  }
+  return (
+    <div className="app-container">
+      <IntroVideo onComplete={() => navigate("/", { replace: true })} />
+    </div>
+  );
+}
+
+function DashboardApp() {
+  const navigate = useNavigate();
 
   return (
     <AuthProvider>
@@ -28,18 +29,31 @@ function App() {
         <div className="flag-stripe" />
         <AnimatePresence mode="wait">
           <Routes>
-            <Route path="/" element={<Home onShowIntro={() => setIntroComplete(false)} />} />
-            <Route path="/feeds" element={<Feeds />} />
-            <Route path="/messages" element={<Messages />} />
+            <Route path="/" element={<Home onShowIntro={() => navigate("/intro")} />} />
+            <Route path="/projects" element={<Feeds />} />
+            <Route path="/achievements" element={<Messages />} />
             <Route path="/sector/:sectorId" element={<SectorDetail />} />
-            <Route path="/notifications" element={<Notifications />} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/impact" element={<Notifications />} />
+            <Route path="/about" element={<Profile />} />
+            <Route path="/feeds" element={<Navigate to="/projects" replace />} />
+            <Route path="/messages" element={<Navigate to="/achievements" replace />} />
+            <Route path="/notifications" element={<Navigate to="/impact" replace />} />
+            <Route path="/profile" element={<Navigate to="/about" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </AnimatePresence>
         <BottomNav />
       </div>
     </AuthProvider>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/intro" element={<IntroPage />} />
+      <Route path="/*" element={<DashboardApp />} />
+    </Routes>
   );
 }
 
