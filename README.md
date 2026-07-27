@@ -1,12 +1,12 @@
-# 🇳🇬 Renewed Hope Dashboard — 3 Years of Progress# 🇳🇬 Renewed Hope — 3 Years of Progress# React + Vite
+# 🇳🇬 Senator Oluremi Tinubu — Service and Impact
 
 
 
-A mobile-first Progressive Web App (PWA) showcasing President Bola Ahmed Tinubu's achievements across 8 key sectors in his first 3 years in office.
+A mobile-first Progressive Web App (PWA) showcasing Senator Oluremi Tinubu's public service, achievements, philanthropy and projects.
 
 
 
-**Presented by City Boy Movement** · **Developed by RymeLabs**A comprehensive mobile-first web application showcasing President Bola Ahmed Tinubu's achievements during his first 3 years in office (May 2023 – February 2026).This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Developed by RymeLabs.** A comprehensive mobile-first web application showcasing Senator Oluremi Tinubu's public service, achievements, philanthropy and projects.
 
 
 

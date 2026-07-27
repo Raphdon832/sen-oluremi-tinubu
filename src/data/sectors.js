@@ -70,11 +70,11 @@ export const sectors = [
     tagline: "Connecting Nigeria Through Strategic Projects",
     videoUrl: publicAsset("infrastructure.mp4"),
     summary:
-      "The Tinubu administration has pursued critical national infrastructure. The Lagos–Calabar Coastal Highway — a 700km dual carriageway — was flagged off in March 2024, with the Lagos–Epe Section 1 reaching significant progress by 2025. The Sokoto–Badagry Highway and Abuja–Kano Road rehabilitation are ongoing. The Renewed Hope Cities and Estates Programme targets 100,000 housing units across all states. Rail projects include the completed Abuja–Kaduna–Kano standard gauge feasibility refresh and ongoing Lagos–Ibadan rail extension to Ebute-Metta.",
+      "The Tinubu administration has pursued critical national infrastructure. The Lagos–Calabar Coastal Highway — a 700km dual carriageway — was flagged off in March 2024, with the Lagos–Epe Section 1 reaching significant progress by 2025. The Sokoto–Badagry Highway and Abuja–Kano Road rehabilitation are ongoing. The federal cities and estates programme targets 100,000 housing units across all states. Rail projects include the completed Abuja–Kaduna–Kano standard gauge feasibility refresh and ongoing Lagos–Ibadan rail extension to Ebute-Metta.",
     achievements: [
       "Lagos–Calabar Coastal Highway flagged off (March 2024, 700km)",
       "Sokoto–Badagry Highway construction commenced",
-      "Renewed Hope Cities & Estates Programme launched (100,000 units target)",
+      "100,000-unit federal cities and estates programme launched",
       "Abuja–Kano Road rehabilitation ongoing",
       "Lagos–Ibadan rail extension to Ebute-Metta progressing",
       "Bodo–Bonny Road and Bridge project advanced",
@@ -184,10 +184,10 @@ export const sectors = [
     tagline: "Expanding Access to Quality Health Services",
     videoUrl: publicAsset("health.mp4"),
     summary:
-      "The administration has worked to expand the National Health Insurance Authority (NHIA) coverage. The Renewed Hope Healthcare Mission conducts free medical outreaches in underserved areas. Primary healthcare revitalization continues under the Basic Health Care Provision Fund (BHCPF). The Pharmaceutical Manufacturing Incentive was introduced to boost local drug production. Nigeria's routine immunization coverage improved, and the country maintained its wild polio-free status since 2020.",
+      "The administration has worked to expand the National Health Insurance Authority (NHIA) coverage. A national healthcare mission conducts free medical outreaches in underserved areas. Primary healthcare revitalization continues under the Basic Health Care Provision Fund (BHCPF). The Pharmaceutical Manufacturing Incentive was introduced to boost local drug production. Nigeria's routine immunization coverage improved, and the country maintained its wild polio-free status since 2020.",
     achievements: [
       "NHIA coverage expansion — targeting universal health coverage",
-      "Renewed Hope Healthcare Mission — free outreaches nationwide",
+      "Free healthcare outreaches delivered nationwide",
       "Basic Health Care Provision Fund (BHCPF) disbursements sustained",
       "Local pharmaceutical manufacturing incentives introduced",
       "Routine immunization coverage improved across all zones",

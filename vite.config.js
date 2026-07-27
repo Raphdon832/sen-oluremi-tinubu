@@ -24,11 +24,10 @@ export default defineConfig(({ mode }) => {
         'icon-192.svg',
         'icon-512.svg',
         'apple-touch-icon.svg',
-        'TinubuCap.svg',
       ],
       manifest: {
-        name: 'Renewed Hope — 3 Years of Progress',
-        short_name: 'Renewed Hope',
+        name: 'Senator Oluremi Tinubu | Service and Impact',
+        short_name: 'Oluremi Tinubu',
         description: 'Explore the service, achievements and projects of Nigeria\'s First Lady, Senator Oluremi Tinubu.',
         theme_color: '#006B3F',
         background_color: '#F8F9FA',

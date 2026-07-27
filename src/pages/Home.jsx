@@ -12,7 +12,7 @@ import { achievements, career, education, honours, impactStats, philanthropy, pr
 const timeline = [
   { id: "education-foundation", icon: GraduationCap, years: "1960 – 1999", title: "Education &\nFoundation", note: "Educator and advocate\nfor families and youth" },
   { id: "senator", icon: Landmark, years: "2011 – 2023", title: "Three-Term\nSenator", note: "Represented Lagos Central\nin the National Assembly" },
-  { id: "first-lady", icon: HeartHandshake, years: "2023 – Present", title: "First Lady of\nNigeria", note: "Leading Renewed Hope\nInitiative programmes" },
+  { id: "first-lady", icon: HeartHandshake, years: "2023 – Present", title: "First Lady of\nNigeria", note: "Leading nationwide\nsocial-impact programmes" },
 ];
 
 const highlights = [
@@ -23,6 +23,31 @@ const highlights = [
 ];
 
 const detailViews = {
+  about: {
+    eyebrow: "Meet the First Lady",
+    title: "About Sen. Oluremi Tinubu",
+    description: "Educator, pastor, three-term senator, advocate and First Lady of the Federal Republic of Nigeria.",
+    portrait: true,
+    stats: [
+      { value: "1960", label: "Born in Ogun State" },
+      { value: "3 terms", label: "Represented Lagos Central" },
+      { value: "2023", label: "Became First Lady of Nigeria" },
+    ],
+    sections: [
+      {
+        title: "Public service career",
+        items: career.map(({ period, role, organisation, detail }) => `${period} — ${role}, ${organisation}. ${detail}`),
+      },
+      {
+        title: "Education",
+        items: education,
+      },
+      {
+        title: "Honours & distinctions",
+        items: honours,
+      },
+    ],
+  },
   "education-foundation": {
     eyebrow: "Education & Foundation",
     title: "An educator’s foundation for public service",
@@ -50,10 +75,10 @@ const detailViews = {
   },
   "first-lady": {
     eyebrow: "First Lady of Nigeria · 2023–Present",
-    title: "Renewed Hope programmes across Nigeria",
+    title: "People-focused programmes across Nigeria",
     description: career[0].detail,
     stats: [impactStats[1], impactStats[2], impactStats[5]],
-    primaryTitle: "Renewed Hope Initiative focus",
+    primaryTitle: "Programme focus",
     primary: [
       "Agriculture and food security",
       "Education and youth development",
@@ -82,7 +107,7 @@ const detailViews = {
   agriculture: {
     eyebrow: "Agriculture & Food Security",
     title: "Supporting women farmers and household food security",
-    description: "Renewed Hope Initiative agriculture programmes combine inputs, training, community participation and direct food support.",
+    description: "Agriculture programmes combine inputs, training, community participation and direct food support.",
     stats: [{ value: "36+FCT", label: "Nationwide coordination" }, { value: "Women", label: "Agricultural support priority" }],
     primaryTitle: "Key programmes",
     primary: [
@@ -202,7 +227,6 @@ export default function Home({ onShowIntro }) {
     <Motion.main className={`page-content hamzat-dashboard${activeDetail ? " modal-open" : ""}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <header className="hamzat-header">
         <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-expanded={menuOpen} aria-controls="dashboard-menu"><Menu /></button>
-        <button className="profile-button" onClick={onShowIntro} aria-label="Replay introduction"><img src={publicAsset("oluremi-tinubu.jpg")} alt="Senator Oluremi Tinubu" /></button>
       </header>
 
       {menuOpen && <div className="menu-backdrop" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
@@ -220,7 +244,17 @@ export default function Home({ onShowIntro }) {
 
       <section className="hero-heading">
         <h1>SENATOR OLUREMI<br />TINUBU, CON</h1>
-        <p>First Lady of the Federal Republic of Nigeria<br />Service • Compassion • Renewed Hope</p>
+        <p>First Lady of the Federal Republic of Nigeria<br />Service • Compassion • Impact</p>
+        <button
+          className="profile-button hero-profile-button"
+          type="button"
+          onClick={(event) => showDetail("about", event.currentTarget)}
+          aria-label="View the full profile of Senator Oluremi Tinubu"
+          aria-haspopup="dialog"
+          aria-pressed={activeView === "about"}
+        >
+          <img src={publicAsset("oluremi-tinubu.jpg")} alt="" />
+        </button>
       </section>
 
       <section className="timeline-grid">
@@ -250,7 +284,7 @@ export default function Home({ onShowIntro }) {
           <h2>A LEGACY OF IMPACT</h2>
           <div className="metric-grid">
             <div><strong>3</strong><span>Senate Terms</span></div>
-            <div><strong>6</strong><span>RHI Focus Areas</span></div>
+            <div><strong>6</strong><span>Focus Areas</span></div>
             <div><strong>36+FCT</strong><span>National Reach</span></div>
             <div><strong>1999</strong><span>New Era Founded</span></div>
           </div>
@@ -292,23 +326,25 @@ export default function Home({ onShowIntro }) {
           onClick={(event) => event.stopPropagation()}
         >
           <button className="dashboard-detail-close" type="button" onClick={closeDetail} aria-label="Close details"><X /></button>
-          <header>
-            <span>{activeDetail.eyebrow}</span>
-            <h2 id="dashboard-detail-title">{activeDetail.title}</h2>
-            <p>{activeDetail.description}</p>
+          <header className={activeDetail.portrait ? "dashboard-detail-profile" : undefined}>
+            {activeDetail.portrait && <img src={publicAsset("oluremi-tinubu.jpg")} alt="" />}
+            <div>
+              <span>{activeDetail.eyebrow}</span>
+              <h2 id="dashboard-detail-title">{activeDetail.title}</h2>
+              <p>{activeDetail.description}</p>
+            </div>
           </header>
           {activeDetail.stats && <div className="dashboard-detail-stats">
             {activeDetail.stats.map(({ value, label }) => <article key={`${value}-${label}`}><strong>{value}</strong><span>{label}</span></article>)}
           </div>}
-          <div className={`dashboard-detail-columns${activeDetail.secondary ? "" : " single"}`}>
-            <section>
-              <h3>{activeDetail.primaryTitle}</h3>
-              <ul>{activeDetail.primary.map(item => <li key={item}><CheckCircle2 /><span>{item}</span></li>)}</ul>
-            </section>
-            {activeDetail.secondary && <section>
-              <h3>{activeDetail.secondaryTitle}</h3>
-              <ul>{activeDetail.secondary.map(item => <li key={item}><CheckCircle2 /><span>{item}</span></li>)}</ul>
-            </section>}
+          <div className={`dashboard-detail-columns${activeDetail.sections || activeDetail.secondary ? "" : " single"}${activeDetail.sections ? " full-profile" : ""}`}>
+            {(activeDetail.sections || [
+              { title: activeDetail.primaryTitle, items: activeDetail.primary },
+              ...(activeDetail.secondary ? [{ title: activeDetail.secondaryTitle, items: activeDetail.secondary }] : []),
+            ]).map(({ title, items }) => <section key={title}>
+              <h3>{title}</h3>
+              <ul>{items.map(item => <li key={item}><CheckCircle2 /><span>{item}</span></li>)}</ul>
+            </section>)}
           </div>
         </Motion.section>
       </Motion.div>}

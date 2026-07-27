@@ -1,7 +1,6 @@
 import { useRef, useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import { Play, SkipForward, Volume2, VolumeX, ChevronRight } from "lucide-react";
-import TinubuInsignia, { InsigniaWatermark } from "../components/TinubuInsignia";
 import { publicAsset } from "../lib/publicAsset";
 
 const IntroVideo = ({ onComplete }) => {
@@ -62,7 +61,7 @@ const IntroVideo = ({ onComplete }) => {
   };
 
   return (
-    <motion.div
+    <Motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -83,10 +82,6 @@ const IntroVideo = ({ onComplete }) => {
                           radial-gradient(circle at 80% 20%, rgba(197,150,12,0.2) 0%, transparent 40%)`,
         zIndex: 0,
       }} />
-
-      {/* Watermark insignias */}
-      <InsigniaWatermark opacity={0.06} size={260} style={{ top: -40, right: -60 }} />
-      <InsigniaWatermark opacity={0.04} size={180} style={{ bottom: 80, left: -40 }} />
 
       {/* Full-screen portrait video */}
       <div style={{
@@ -144,8 +139,8 @@ const IntroVideo = ({ onComplete }) => {
         display: "flex",
         flexDirection: "column",
       }}>
-        {/* Top: Logo + Title */}
-        <motion.div
+        {/* Top: Title */}
+        <Motion.div
           initial={{ y: -30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.3, duration: 0.8 }}
@@ -154,16 +149,6 @@ const IntroVideo = ({ onComplete }) => {
             textAlign: "center",
           }}
         >
-          {/* Tinubu Insignia */}
-          <motion.div
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.4, type: "spring", stiffness: 150 }}
-            style={{ marginBottom: 12 }}
-          >
-            <TinubuInsignia size={80} color="#fff" secondaryColor="#C5960C" glow animated />
-          </motion.div>
-
           <h1 style={{
             fontFamily: "'Poppins', sans-serif",
             color: "#FFFFFF",
@@ -172,7 +157,7 @@ const IntroVideo = ({ onComplete }) => {
             lineHeight: 1.2,
             textShadow: "0 2px 20px rgba(0,0,0,0.5)",
           }}>
-            Renewed Hope
+            Senator Oluremi Tinubu
           </h1>
           <p style={{
             color: "rgba(197,150,12,0.9)",
@@ -183,27 +168,15 @@ const IntroVideo = ({ onComplete }) => {
             marginTop: 6,
             fontFamily: "'Poppins', sans-serif",
           }}>
-            Three Years of Progress
+            A Life of Service and Impact
           </p>
-
-          {/* City Boy Movement line */}
-          <p style={{
-            color: "rgba(255,255,255,0.4)",
-            fontSize: 10,
-            fontWeight: 400,
-            marginTop: 8,
-            fontFamily: "'Poppins', sans-serif",
-            letterSpacing: 1,
-          }}>
-            Presented by City Boy Movement
-          </p>
-        </motion.div>
+        </Motion.div>
 
         {/* Center: Play overlay */}
         <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <AnimatePresence>
             {showOverlay && (
-              <motion.div
+              <Motion.div
                 initial={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 style={{
@@ -214,7 +187,7 @@ const IntroVideo = ({ onComplete }) => {
                 }}
                 onClick={handlePlay}
               >
-                <motion.div
+                <Motion.div
                   animate={{ scale: [1, 1.15, 1] }}
                   transition={{ duration: 2, repeat: Infinity }}
                   style={{
@@ -228,7 +201,7 @@ const IntroVideo = ({ onComplete }) => {
                   }}
                 >
                   <Play size={40} color="#fff" fill="#fff" style={{ marginLeft: 5 }} />
-                </motion.div>
+                </Motion.div>
                 <p style={{
                   color: "#fff",
                   fontSize: 15,
@@ -247,7 +220,7 @@ const IntroVideo = ({ onComplete }) => {
                 }}>
                   Senator Oluremi Tinubu — First Lady of Nigeria
                 </p>
-              </motion.div>
+              </Motion.div>
             )}
           </AnimatePresence>
         </div>
@@ -265,7 +238,7 @@ const IntroVideo = ({ onComplete }) => {
               marginBottom: 10,
               overflow: "hidden",
             }}>
-              <motion.div
+              <Motion.div
                 style={{
                   height: "100%",
                   background: "linear-gradient(90deg, #C5960C, #E8B830)",
@@ -317,7 +290,7 @@ const IntroVideo = ({ onComplete }) => {
         )}
 
         {/* Bottom CTA section */}
-        <motion.div
+        <Motion.div
           initial={{ y: 40, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.8, duration: 0.6 }}
@@ -328,7 +301,7 @@ const IntroVideo = ({ onComplete }) => {
         >
           <AnimatePresence>
             {showButton && (
-              <motion.button
+              <Motion.button
                 initial={{ y: 20, opacity: 0, scale: 0.9 }}
                 animate={{ y: 0, opacity: 1, scale: 1 }}
                 transition={{ type: "spring", stiffness: 200, damping: 15 }}
@@ -352,17 +325,28 @@ const IntroVideo = ({ onComplete }) => {
               >
                 Explore Achievements
                 <ChevronRight size={20} />
-              </motion.button>
+              </Motion.button>
             )}
           </AnimatePresence>
 
           {!showButton && (
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.2 }}
             >
-              <TinubuInsignia size={36} color="rgba(255,255,255,0.2)" secondaryColor="rgba(197,150,12,0.3)" />
+              <Motion.span
+                aria-hidden="true"
+                animate={{ opacity: [0.25, 0.7, 0.25], scale: [0.9, 1, 0.9] }}
+                transition={{ duration: 1.8, repeat: Infinity }}
+                style={{
+                  display: "inline-block",
+                  width: 8,
+                  height: 8,
+                  borderRadius: "50%",
+                  background: "#C5960C",
+                }}
+              />
               <p style={{
                 color: "rgba(255,255,255,0.3)",
                 fontSize: 11,
@@ -371,11 +355,11 @@ const IntroVideo = ({ onComplete }) => {
               }}>
                 Continue button appears shortly...
               </p>
-            </motion.div>
+            </Motion.div>
           )}
-        </motion.div>
+        </Motion.div>
       </div>
-    </motion.div>
+    </Motion.div>
   );
 };
 
